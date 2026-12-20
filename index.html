@@ -1,1 +1,101 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WINNER EARN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f2;color:#183126}
+header{background:#087b49;color:white;padding:25px;border-radius:0 0 22px 22px}
+.container{padding:18px;max-width:550px;margin:auto}
+.balance{background:#075b38;color:white;padding:25px;border-radius:16px;margin:15px 0}
+.balance h2{font-size:34px}
+.card{background:white;padding:18px;border-radius:15px;margin:15px 0;box-shadow:0 2px 8px #0001}
+.task{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding:14px 0;gap:8px}
+button{background:#087b49;color:white;border:0;padding:11px 15px;border-radius:8px;font-weight:bold}
+button:disabled{background:#aaa}
+nav{background:white;padding:16px;display:flex;justify-content:space-around;position:sticky;bottom:0}
+nav a{color:#087b49;text-decoration:none;font-size:13px;font-weight:bold}
+.small{font-size:12px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>WINNER EARN</h1>
+<p>Complete tasks. Invite friends. Earn rewards.</p>
+</header>
+<main class="container">
+<div class="balance">
+<small>YOUR DEMO BALANCE</small>
+<h2 id="balance">0 Points</h2>
+<p>Your earning journey starts here!</p>
+</div>
+<div class="card">
+<h3>Welcome to WINNER EARN!</h3>
+<p>Complete tasks and invite friends to collect points.</p>
+</div>
+<div class="card" id="tasks">
+<h3>📋 Available Tasks</h3>
+<div class="task">
+<div><b>Daily Welcome Task</b><p class="small">Earn 10 demo points</p></div>
+<button id="task1" onclick="claim(1,10)">Claim</button>
+</div>
+<div class="task">
+<div><b>Explore Our App</b><p class="small">Earn 20 demo points</p></div>
+<button id="task2" onclick="claim(2,20)">Claim</button>
+</div>
+</div>
+<div class="card" id="referrals">
+<h3>👥 Invite Friends</h3>
+<p>Invite your friends to WINNER EARN.</p>
+<p><b>Your referral code:</b> WINNER2026</p>
+<button onclick="share()">Share Invitation</button>
+</div>
+<div class="card" id="wallet">
+<h3>💰 My Wallet</h3>
+<p id="walletBalance">0 Demo Points</p>
+<button disabled>Withdrawals coming soon</button>
+<p class="small">Demo points are not real money.</p>
+</div>
+</main>
+<nav>
+<a href="#">Home</a>
+<a href="#tasks">Tasks</a>
+<a href="#referrals">Referrals</a>
+<a href="#wallet">Wallet</a>
+</nav>
+<script>
+let balance=Number(localStorage.getItem("winnerPoints")||0);
+function update(){
+document.getElementById("balance").textContent=balance+" Points";
+document.getElementById("walletBalance").textContent=balance+" Demo Points";
+[1,2].forEach(id=>{
+let done=localStorage.getItem("winnerTask"+id)==="yes";
+let btn=document.getElementById("task"+id);
+btn.disabled=done;
+btn.textContent=done?"Completed":"Claim";
+});
+}
+function claim(id,points){
+if(localStorage.getItem("winnerTask"+id)==="yes")return;
+balance+=points;
+localStorage.setItem("winnerPoints",balance);
+localStorage.setItem("winnerTask"+id,"yes");
+update();
+alert(points+" demo points added!");
+}
+function share(){
+let message="Join WINNER EARN! Complete tasks and earn rewards. Referral code: WINNER2026";
+if(navigator.share){
+navigator.share({title:"WINNER EARN",text:message});
+}else{
+alert(message);
+}
+}
+update();
+</script>
+</body>
+</html>
+
