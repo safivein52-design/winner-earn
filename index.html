@@ -156,6 +156,8 @@ await db.collection("users").doc(result.user.uid).set({
 email: email,
 balance: 0,
 completedTasks: [],
+referralCode: result.user.uid,
+referredBy: referralCode || null,
 createdAt: firebase.firestore.FieldValue.serverTimestamp()
 });
 
@@ -168,6 +170,7 @@ message(error.message);
 async function login() {
 const email = document.getElementById("email").value.trim();
 const password = document.getElementById("password").value;
+  
 
 try {
 await auth.signInWithEmailAndPassword(email,password);
