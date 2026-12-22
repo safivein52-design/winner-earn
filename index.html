@@ -270,6 +270,20 @@ alert(messageText);
 
 update();
 
+function share() {
+  const message = "🎉 Join WINNER EARN today! Earn points by completing tasks. Use my referral code: WINNER2026. Join here: https://safivein52-design.github.io/winner-earn/";
+  
+  if (navigator.share) {
+    navigator.share({
+      title: "WINNER EARN",
+      text: message
+    });
+  } else {
+    navigator.clipboard.writeText(message);
+    alert("Invitation copied! Share it with your friends.");
+  }
+}
+  
 </script>
 </body>
 </html>
