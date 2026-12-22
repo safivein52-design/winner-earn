@@ -77,14 +77,22 @@ nav a{color:#087b49;text-decoration:none;font-size:13px;font-weight:bold}
 <div class="card" id="referrals">
 <h3>👥 Invite Friends</h3>
 <p>Invite your friends to WINNER EARN.</p>
-<p><b>Your referral code:</b> WINNER2026</p>
+<p><b>Your referral code:</b> <span id="myReferralCode">Loading...</span></p>
 
 <p><b>Invite your friends using this link:</b></p>
 <a href="https://safivein52-design.github.io/winner-earn/">
 Join WINNER EARN
 </a>
 
-<button onclick="navigator.share({title:'WINNER EARN',text:'Join WINNER EARN! Use my referral code WINNER2026.',url:'https://safivein52-design.github.io/winner-earn/'})">Share Invitation</button>
+<button onclick="
+const code = document.getElementById('myReferralCode').textContent;
+const link = 'https://safivein52-design.github.io/winner-earn/?ref=' + encodeURIComponent(code);
+navigator.share({
+title: 'WINNER EARN',
+text: 'Join WINNER EARN! Use my referral code: ' + code,
+url: link
+});
+">Share Invitation</button>
 </div>
 
 <div class="card" id="wallet">
@@ -174,6 +182,11 @@ const password = document.getElementById("password").value;
 
 try {
 await auth.signInWithEmailAndPassword(email,password);
+  const user = auth.currentUser;
+const userDoc = await db.collection("users").doc(user.uid).get();
+
+document.getElementById("myReferralCode").textContent =
+userDoc.data().referralCode || user.uid;
 message("Login successful!");
 } catch(error) {
 message(error.message);
