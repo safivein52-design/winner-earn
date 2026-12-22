@@ -185,8 +185,13 @@ await auth.signInWithEmailAndPassword(email,password);
   const user = auth.currentUser;
 const userDoc = await db.collection("users").doc(user.uid).get();
 
-document.getElementById("myReferralCode").textContent =
-userDoc.data().referralCode || user.uid;
+const codeElement = document.getElementById("myReferralCode");
+
+if (codeElement) {
+  codeElement.textContent = userDoc.exists
+    ? (userDoc.data().referralCode || user.uid)
+    : user.uid;
+}
 message("Login successful!");
 } catch(error) {
 message(error.message);
