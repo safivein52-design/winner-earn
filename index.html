@@ -77,7 +77,7 @@ nav a{color:#087b49;text-decoration:none;font-size:13px;font-weight:bold}
 <div class="card" id="referrals">
 <h3>👥 Invite Friends</h3>
 <p>Invite your friends to WINNER EARN.</p>
-<p><b>Your referral code:</b> <span id="myReferralCode">Loading...</span></p>
+<p><b>Your referral code:</b> <span id="myReferralCode">WINNER EARN</span>
 
 <p><b>Invite your friends using this link:</b></p>
 <a href="https://safivein52-design.github.io/winner-earn/">
@@ -188,7 +188,8 @@ const userDoc = await db.collection("users").doc(user.uid).get();
 const codeElement = document.getElementById("myReferralCode");
 
 if (codeElement) {
-  codeElement.textContent = userDoc.exists
+  const codeElement = document.getElementById("myReferralCode");
+codeElement.textContent = user.uid;
     ? (userDoc.data().referralCode || user.uid)
     : user.uid;
 }
