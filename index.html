@@ -157,7 +157,8 @@ async function register() {
 const email = document.getElementById("email").value.trim();
 const password = document.getElementById("password").value;
 
-try {
+try {const urlParams = new URLSearchParams(window.location.search);
+const referralCode = urlParams.get("ref");
 const result = await auth.createUserWithEmailAndPassword(email,password);
 
 await db.collection("users").doc(result.user.uid).set({
