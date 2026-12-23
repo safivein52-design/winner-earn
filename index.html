@@ -157,8 +157,10 @@ async function register() {
 const email = document.getElementById("email").value.trim();
 const password = document.getElementById("password").value;
 
-try {const urlParams = new URLSearchParams(window.location.search);
+const urlParams = new URLSearchParams(window.location.search);
 const referralCode = urlParams.get("ref");
+
+try {
 const result = await auth.createUserWithEmailAndPassword(email,password);
 
 await db.collection("users").doc(result.user.uid).set({
@@ -171,6 +173,7 @@ createdAt: firebase.firestore.FieldValue.serverTimestamp()
 });
 
 message("Account created successfully!");
+
 } catch(error) {
 message(error.message);
 }
