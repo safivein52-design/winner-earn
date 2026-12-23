@@ -201,7 +201,14 @@ const userDoc = await db.collection("users").doc(user.uid).get();
 
 document.getElementById("myReferralCode").textContent =
 userDoc.exists ? (userDoc.data().referralCode || user.uid) : user.uid;
+const referrals = await db.collection("referrals")
+.where("referrerId", "==", user.uid)
+.get();
 
+document.getElementById("referralCount").textContent = referrals.size;
+
+document.getElementById("referralPoints").textContent =
+referrals.size * 10;
 message("Login successful!");
 
 } catch(error) {
