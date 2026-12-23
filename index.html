@@ -175,7 +175,13 @@ referralCode: result.user.uid,
 referredBy: referralCode || null,
 createdAt: firebase.firestore.FieldValue.serverTimestamp()
 });
-
+if (validReferral) {
+await db.collection("referrals").add({
+referrerId: validReferral,
+referredUserId: result.user.uid,
+createdAt: firebase.firestore.FieldValue.serverTimestamp()
+});
+}
 message("Account created successfully!");
 
 } catch(error) {
