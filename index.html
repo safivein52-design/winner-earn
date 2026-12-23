@@ -178,22 +178,18 @@ message(error.message);
 async function login() {
 const email = document.getElementById("email").value.trim();
 const password = document.getElementById("password").value;
-  
 
 try {
 await auth.signInWithEmailAndPassword(email,password);
-  const user = auth.currentUser;
+
+const user = auth.currentUser;
 const userDoc = await db.collection("users").doc(user.uid).get();
 
-const codeElement = document.getElementById("myReferralCode");
+document.getElementById("myReferralCode").textContent =
+userDoc.exists ? (userDoc.data().referralCode || user.uid) : user.uid;
 
-if (codeElement) {
-  const codeElement = document.getElementById("myReferralCode");
-codeElement.textContent = user.uid;
-    ? (userDoc.data().referralCode || user.uid)
-    : user.uid;
-}
 message("Login successful!");
+
 } catch(error) {
 message(error.message);
 }
