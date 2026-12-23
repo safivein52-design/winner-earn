@@ -84,7 +84,11 @@ nav a{color:#087b49;text-decoration:none;font-size:13px;font-weight:bold}
 Join WINNER EARN
 </a>
 
-<button onclick="
+<hr>
+<h3>📊 Referral Dashboard</h3>
+<p>Total successful referrals: <b id="referralCount">0</b></p>
+<p>Total referral points: <b id="referralPoints">0</b></p>
+<p class="small">Invite friends and grow your WINNER EARN network!</p><button onclick="
 const code = document.getElementById('myReferralCode').textContent;
 const link = 'https://safivein52-design.github.io/winner-earn/?ref=' + encodeURIComponent(code);
 navigator.share({
